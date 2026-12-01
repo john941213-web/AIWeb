@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>復古導覽選單</title>
+  <!-- 引入 Google 復古風格字體 -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Noto+Serif+TC:wght@500;700&display=swap">
+  <style>
+    /* CSS 重置與基礎樣式 */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      background-color: #f4ecd8;
+      /* 復古羊皮紙背景質感 */
+      background-image: 
+        radial-gradient(#d8c3a5 10%, transparent 11%),
+        radial-gradient(#c5a880 10%, transparent 11%);
+      background-size: 20px 20px;
+      background-position: 0 0, 10px 10px;
+      font-family: 'Noto Serif TC', 'Playfair Display', serif;
+      color: #3d2314;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 12px;
+      overflow-x: hidden;
+    }
+
+    /* 外圍雙線邊框容器 */
+    .menu-container {
+      width: 100%;
+      height: 100%;
+      border: 3px double #8c6d46;
+      border-radius: 8px;
+      padding: 16px 10px;
+      background: rgba(244, 236, 216, 0.85);
+      box-shadow: inset 0 0 15px rgba(101, 67, 33, 0.2), 3px 3px 8px rgba(0,0,0,0.15);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* 復古徽標 header */
+    .menu-header {
+      text-align: center;
+      margin-bottom: 24px;
+      border-bottom: 2px solid #a67c52;
+      padding-bottom: 10px;
+      width: 90%;
+      position: relative;
+    }
+
+    .menu-header::after {
+      content: "✦ ✧ ✦";
+      display: block;
+      font-size: 10px;
+      color: #8c6d46;
+      margin-top: 4px;
+      letter-spacing: 4px;
+    }
+
+    .menu-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #5c2c16;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.6);
+    }
+
+    /* 選單列表 */
+    .nav-list {
+      list-style: none;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* 按鈕樣式 (古典銅版壓紋風格) */
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 12px 16px;
+      width: 100%;
+      background: linear-gradient(180deg, #e8d8c3 0%, #d4bc96 100%);
+      border: 2px solid #8c6d46;
+      border-radius: 4px;
+      color: #4a2810;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #6e4e2b, 0 4px 6px rgba(0, 0, 0, 0.2);
+      transition: all 0.15s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nav-btn .icon {
+      font-size: 1.1rem;
+      margin-right: 10px;
+      color: #8c2b18;
+    }
+
+    /* 懸停效果 (Hover) */
+    .nav-btn:hover {
+      background: linear-gradient(180deg, #f0e2d0 0%, #e2cdab 100%);
+      color: #8c2b18;
+      border-color: #6e4e2b;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 0 #6e4e2b, 0 6px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    /* 點擊效果 (Active / Pressed) */
+    .nav-btn:active, .nav-btn.active {
+      transform: translateY(3px);
+      box-shadow: 0 0 0 #6e4e2b, inset 0 2px 4px rgba(0,0,0,0.3);
+      background: #c5a880;
+      color: #2b1204;
+    }
+
+    /* 復古郵戳 / 章紋裝飾 */
+    .stamp-dec {
+      margin-top: auto;
+      text-align: center;
+      padding-top: 15px;
+      opacity: 0.7;
+    }
+
+    .stamp-badge {
+      display: inline-block;
+      width: 60px;
+      height: 60px;
+      border: 2px dashed #8c2b18;
+      border-radius: 50%;
+      color: #8c2b18;
+      font-size: 0.7rem;
+      line-height: 1.2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transform: rotate(-12deg);
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="menu-container">
+    <!-- 選單標頭 -->
+    <div class="menu-header">
+      <div class="menu-title">NAVIGATION</div>
+    </div>
+
+    <!-- 5 個選單按鈕 -->
+    <ul class="nav-list">
+      <li>
+        <a href="https://mammal-sketchbook-atlas.lovable.app/" target="rf" class="nav-btn active" onclick="setActive(this)">
+          <span class="icon">📜</span>吳彥承
+        </a>
+      </li>
+      <li>
+        <a href="https://mammal-sketchbook-atlas.lovable.app/" target="rf" class="nav-btn active" onclick="setActive(this)">
+          <span class="icon">📜</span>首頁總覽
+        </a>
+      </li>
+      <li>
+        <a href="https://reurl.cc/mz1g2W" target="_blank" class="nav-btn" onclick="setActive(this)">
+          <span class="icon">🕰️</span>成績查詢
+        </a>
+      </li>
+      <li>
+        <a href="https://zh.wikipedia.org/" target="rf" class="nav-btn" onclick="setActive(this)">
+          <span class="icon">📷</span>維基百科
+        </a>
+      </li>
+      <li>
+        <a href="https://www.uch.edu.tw/" target="_blank" class="nav-btn" onclick="setActive(this)">
+          <span class="icon">📻</span>健行科大
+        </a>
+      </li>
+      
+    </ul>
+
+    <!-- 復古郵戳裝飾 -->
+    <div class="stamp-dec">
+      <div class="stamp-badge">
+        <span>VINTAGE</span>
+        <span>1978</span>
+        <span>APPROVED</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 切換按鈕的按下狀態
+    function setActive(element) {
+      const buttons = document.querySelectorAll('.nav-btn');
+      buttons.forEach(btn => btn.classList.remove('active'));
+      element.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
